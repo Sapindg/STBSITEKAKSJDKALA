@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site-B: The Site</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+        :root {
+            --green: #2ecc71;
+            --dark-green: #27ae60;
+            --black: #1a1a1a;
+            --white: #ecf0f1;
+            --gray: #bdc3c7;
+            --animation-speed: 0.5s;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--black);
+            color: var(--white);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            line-height: 1.6;
+        }
+
+        .background-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: -1;
+            opacity: 0.1;
+        }
+
+        .dino-track {
+            position: absolute;
+            background-color: var(--green);
+            opacity: 0;
+            animation: moveDinoTrack 20s infinite linear;
+        }
+
+        .dino-track:nth-child(1) { top: -10%; left: 10%; width: 50px; height: 50px; animation-delay: 0s; transform: rotate(45deg); }
+        .dino-track:nth-child(2) { top: -5%; left: 50%; width: 60px; height: 60px; animation-delay: 5s; transform: rotate(-30deg); }
+        .dino-track:nth-child(3) { top: -20%; left: 80%; width: 40px; height: 40px; animation-delay: 10s; transform: rotate(60deg); }
+        .dino-track:nth-child(4) { top: -15%; left: 30%; width: 70px; height: 70px; animation-delay: 15s; transform: rotate(-15deg); }
+
+        @keyframes moveDinoTrack {
+            0% { transform: translateY(0) rotate(var(--rotation)); opacity: 0; }
+            5% { opacity: 0.1; }
+            95% { opacity: 0.1; }
+            100% { transform: translateY(120vh) rotate(var(--rotation)); opacity: 0; }
+        }
+
+        header {
+            text-align: center;
+            padding: 80px 20px 40px;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.8));
+        }
+
+        .title {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 3em;
+            color: var(--green);
+            text-shadow: 0 0 15px var(--green), 0 0 25px var(--dark-green);
+            animation: pulse 2s infinite ease-in-out;
+            margin-bottom: 20px;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .separator {
+            width: 80px;
+            height: 4px;
+            background-color: var(--green);
+            margin: 0 auto 30px;
+            border-radius: 2px;
+            opacity: 0.7;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .nav-button {
+            background-color: transparent;
+            border: 2px solid var(--green);
+            color: var(--green);
+            padding: 12px 24px;
+            font-family: 'Roboto', sans-serif;
+            font-size: 1.1em;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all var(--animation-speed) ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: bold;
+        }
+
+        .nav-button:hover {
+            background-color: var(--green);
+            color: var(--black);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 5px 15px rgba(46, 204, 113, 0.4);
+        }
+
+        .content-container {
+            width: 90%;
+            max-width: 900px;
+            margin-top: 50px;
+            padding-bottom: 50px;
+        }
+
+        .collapsible-card {
+            background-color: #2c3e50;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+            transition: all var(--animation-speed) ease;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            cursor: pointer;
+            background-color: var(--dark-green);
+            color: var(--white);
+            font-weight: bold;
+            font-size: 1.2em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid var(--green);
+            transition: all var(--animation-speed) ease;
+        }
+
+        .card-header:hover {
+            background-color: var(--green);
+            color: var(--black);
+        }
+        
+        .card-header.active {
+            border-bottom-color: var(--white);
+        }
+
+        .card-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height var(--animation-speed) ease-in-out;
+            padding: 0 20px;
+        }
+
+        .card-content.open {
+            max-height: 2000px;
+            padding: 20px;
+        }
+
+        .card-content h3 {
+            color: var(--green);
+            border-left: 4px solid var(--green);
+            padding-left: 10px;
+            margin-top: 0;
+            font-size: 1.5em;
+        }
+
+        .card-content p, .card-content ul, .card-content h4 {
+            color: var(--gray);
+            font-size: 1em;
+            margin: 15px 0;
+        }
+
+        .card-content ul {
+            list-style-type: none;
+            padding-left: 20px;
+        }
+
+        .card-content li {
+            position: relative;
+            margin-bottom: 8px;
+        }
+
+        .card-content li::before {
+            content: "•";
+            color: var(--green);
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+
+        .card-content hr {
+            border: none;
+            height: 1px;
+            background-color: var(--gray);
+            margin: 20px 0;
+            opacity: 0.3;
+        }
+
+        .skin-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .skin-item img {
+            max-width: 100%;
+            height: auto;
+            border: 2px solid var(--green);
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .skin-item img:hover {
+            transform: scale(1.05);
+        }
+
+        .download-btn {
+            background-color: var(--green);
+            color: var(--black);
+            border: none;
+            padding: 10px 20px;
+            margin-top: 15px;
+            border-radius: 6px;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all var(--animation-speed) ease;
+        }
+
+        .download-btn:hover {
+            background-color: var(--dark-green);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .maps-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .maps-list li {
+            font-size: 1.1em;
+            margin-bottom: 10px;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+        }
+
+        .maps-list li::before {
+            content: "→";
+            color: var(--green);
+            margin-right: 10px;
+        }
+        
+        .chronology-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .chronology-list li {
+            margin-bottom: 5px;
+            color: var(--gray);
+        }
+        
+        .chronology-list li::before {
+            content: "•";
+            color: var(--dark-green);
+            margin-right: 5px;
+        }
+        
+        .map-section {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2em;
+            }
+
+            .nav-button {
+                padding: 10px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="background-animation">
+        <div class="dino-track" style="--rotation: 45deg;"></div>
+        <div class="dino-track" style="--rotation: -30deg;"></div>
+        <div class="dino-track" style="--rotation: 60deg;"></div>
+        <div class="dino-track" style="--rotation: -15deg;"></div>
+    </div>
+
+    <header>
+        <h1 class="title">Site-B: The Site</h1>
+        <div class="separator"></div>
+        <div class="nav-buttons">
+            <button class="nav-button" onclick="toggleCard('spoilers')">Spoilers</button>
+            <button class="nav-button" onclick="toggleCard('extras')">Extras</button>
+            <button class="nav-button" onclick="toggleCard('maps')">Mapas</button>
+        </div>
+    </header>
+
+    <main class="content-container">
+
+        <div id="spoilers" class="collapsible-card" style="display:none;">
+            <div class="card-header" onclick="toggleCard('spoilers')">Spoilers</div>
+            <div class="card-content">
+                <h3>🦖✨ Spoilers da Semana #1 ✨🦖</h3>
+                <p>Se preparem, exploradores… Site B 4 tá ficando cada vez mais insano, e essa semana trago novidades de peso que vão mudar totalmente a experiência. 🚨</p>
+                
+                <h4>🚗💨 1. Perseguições Dinâmicas</h4>
+                <p>Adrenalina pura! Agora, tanto a pé quanto dentro de veículos, podem acontecer perseguições alucinantes. Nem sempre é do nada – em algumas missões, a fuga faz parte do desafio.</p>
+                <ul>
+                    <li><strong>Dentro do carro:</strong> os dinossauros vão focar 100% no SEU veículo, detonando até virar sucata.</li>
+                    <li><strong>Fora do carro:</strong> bom… só corra. Se der tempo.</li>
+                </ul>
+                
+                <h4>🦕 2. Dinossauros Remodelados</h4>
+                <p>Visual repaginado! A maioria dos dinos passou por uma remodelagem, deixando a identificação muito mais clara.</p>
+                <ul>
+                    <li>Spinos “menores” → Espinossauros comuns.</li>
+                    <li>A grandona, a lenda, a pesadelo de todos → Spike.</li>
+                </ul>
+                
+                <h4>🧠 3. IA Aprimorada</h4>
+                <p>Os dinossauros especiais não esquecem. Eles registram seus padrões: onde você mais se esconde, quantas vezes escapou, quais estratégias funcionaram. Resultado? Caçadas cada vez mais inteligentes, cada vez mais pessoais.</p>
+                
+                <h4>🎯 4. Missões com História</h4>
+                <p>O coração do mapa! Agora você pode simplesmente explorar livremente… mas são as missões que revelam novas espécies de dinossauros e fazem a história avançar.</p>
+                <ul>
+                    <li>Fazer só algumas missões = poucos dinos aparecem no mapa.</li>
+                    <li>Evoluir na campanha = mundo mais vivo, mais perigoso, mais imprevisível.</li>
+                </ul>
+                
+                <hr>
+                
+                <h3>🌟 O Retorno Mais Esperado 🌟</h3>
+                <p>Além de novos dinossauros inéditos, um ícone retorna das sombras: o temido <strong>Indominus Rex</strong> está de volta. Prepare-se para um verdadeiro teste de sobrevivência.</p>
+                
+                <hr>
+                
+                <p>🔜 Em breve, o site oficial da Site-B vai estar no ar com cada detalhe, mecânica e segredo explicadinho.</p>
+                <p>O futuro de Site B 4 já começou. Está pronto para sobreviver?</p>
+            </div>
+        </div>
+
+        <div id="extras" class="collapsible-card" style="display:none;">
+            <div class="card-header" onclick="toggleCard('extras')">Extras</div>
+            <div class="card-content">
+                <h3>Skins</h3>
+                <div class="skin-item">
+                    <img src="JAMAL.PNG" alt="Imagem da skin Jamal">
+                    <a href="JAMALSKIN.PNG" download="JAMALSKIN.PNG"><button class="download-btn">Download Jamal</button></a>
+                </div>
+                <div class="skin-item">
+                    <img src="VIH.PNG" alt="Imagem da skin Vih">
+                    <a href="VIHSKIN.PNG" download="VIHSKIN.PNG"><button class="download-btn">Download Vih</button></a>
+                </div>
+                <div class="skin-item">
+                    <img src="KUMADRE.PNG" alt="Imagem da skin Kumadre">
+                    <a href="SKINKUMADRE.PNG" download="SKINKUMADRE.PNG"><button class="download-btn">Download Kumadre</button></a>
+                </div>
+                <div class="skin-item">
+                    <img src="MIKE.PNG" alt="Imagem da skin Mike">
+                    <a href="SKINMIKE.PNG" download="SKINMIKE.PNG"><button class="download-btn">Download Mike</button></a>
+                </div>
+            </div>
+        </div>
+
+        <div id="maps" class="collapsible-card" style="display:none;">
+            <div class="card-header" onclick="toggleCard('maps')">Mapas</div>
+            <div class="card-content">
+                <div class="map-section">
+                    <h4>Mapa Atual:</h4>
+                    <ul class="maps-list">
+                        <li>Site-B 4</li>
+                    </ul>
+                </div>
+                <div class="map-section">
+                    <h4>Mapas anteriores:</h4>
+                    <ul class="maps-list">
+                        <li>SITE B 0</li>
+                        <li>Site B 3</li>
+                        <li>SITE B ZOMBIES</li>
+                        <li>SITE B 2</li>
+                        <li>SITE B 1</li>
+                    </ul>
+                </div>
+                <div class="map-section">
+                    <p>Em breve, quando site-B terminar, todos os downloads dos mapas vão ser disponibilizados, pra vc poder aproveitar tudo de novo, desde o zero! Caso queira se lembrar, segue a ordem cronológica (primeiro mapa jogado até o último)</p>
+                    <ul class="chronology-list">
+                        <li>SITE B 1</li>
+                        <li>SITE B 2</li>
+                        <li>SITE B ZOMBIES</li>
+                        <li>SITE B 3</li>
+                        <li>SITE B 0</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        function toggleCard(id) {
+            const card = document.getElementById(id);
+            const content = card.querySelector('.card-content');
+            const header = card.querySelector('.card-header');
+
+            const allCards = document.querySelectorAll('.collapsible-card');
+            allCards.forEach(c => {
+                if (c.id !== id) {
+                    c.style.display = 'none';
+                    c.querySelector('.card-content').classList.remove('open');
+                    c.querySelector('.card-header').classList.remove('active');
+                }
+            });
+
+            if (card.style.display === 'block') {
+                content.classList.remove('open');
+                header.classList.remove('active');
+                setTimeout(() => {
+                    card.style.display = 'none';
+                }, 500);
+            } else {
+                card.style.display = 'block';
+                setTimeout(() => {
+                    content.classList.add('open');
+                    header.classList.add('active');
+                }, 10);
+            }
+        }
+    </script>
+
+</body>
+</html>
